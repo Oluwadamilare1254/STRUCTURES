@@ -1,0 +1,99 @@
+
+main{
+padding:0 1rem;
+margin-top: 32px;
+display: grid;
+gap:3rem;
+}
+
+.hr-section{
+width:100px;
+height:100px;
+margin:0 auto;
+
+}
+.hr-section svg{
+    width:50px;
+    height:50px;
+}
+.CTA-txt{
+    display: flex;
+    flex-direction: column; 
+    gap:16px; 
+}
+.CTA-txt h1{
+    font-size: 3.5rem;
+    color:var(--color-text);
+    font-weight: 700;
+    text-align: center;
+}
+.CTA-txt>h1>span{
+    color:var(--color-primary)
+}
+.CTA-txt p{
+    font-size: 1.3rem;
+    letter-spacing: 0.001rem;
+    font-weight: 400;
+    color:var(--color-text-muted);
+    text-align: center;
+}
+.A-btn{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap:16px;
+    
+    
+}
+.A-btn button{
+    display: flex;
+    gap:0.5rem;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding:0.75rem 1.5rem;
+    min-width: 100px;
+    border-radius: 0.8rem;
+    border:0;
+
+}
+.A-btn button:first-child{
+    background-color: var(--color-primary);
+    color:var(--color-surface);
+}
+.A-btn button:last-child{
+    background-color: var(--color-surface);
+    border:1px solid var(--color-border);
+    color:var(--color-text);
+}
+.A-btn button:hover{
+    transform: translateY(-2px);
+
+}
+.A-btn button:first-child:hover{
+background-color: var(--color-primary-hover);
+}
+.A-btn button:last-child:hover{
+    background-color: var(--color-primary-tint);
+}
+.features{
+    display: flex;
+    justify-content: center;
+    gap:2rem;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+}
+.FS{
+    
+    display: flex;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    background-color: var(--color-primary);
+    gap:8px;
+    color: var(--color-surface);
+    font-size: 1.1rem;
+    font-weight: 400;
+    align-items: center;
+
+}

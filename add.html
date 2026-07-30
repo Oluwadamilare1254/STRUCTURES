@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Add Task</title>
+    <link rel='stylesheet' href='./general.css'>
+    <link rel='stylesheet' href='./add.css'>
+    <script defer src="./general.js"></script>
+    <script defer src="./add.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="brdlogo-name">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-square-check-big-icon lucide-square-check-big">
+                    <path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344" />
+                    <path d="m9 11 3 3L22 4" />
+                </svg>
+            </div>
+            <span class="logo-txt">Task Scheduler</span>
+        </div>
+        <div class="icons" id="nav-icons">
+            <div class="icn-bg" data-nav="index">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-house-icon lucide-house">
+                    <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                    <path
+                        d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+            </div>
+            <div class="icn-bg active" data-nav="add">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-plus-icon lucide-plus">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+            </div>
+            <div class="icn-bg" data-nav="view">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-notebook-pen-icon lucide-notebook-pen">
+                    <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+                    <path d="M2 6h4" />
+                    <path d="M2 10h4" />
+                    <path d="M2 14h4" />
+                    <path d="M2 18h4" />
+                    <path
+                        d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+                </svg>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="page-view">
+            <a href="index.html">Home</a>
+            <span>></span>
+            <div class="current-page">Create Task</div>
+        </div>
+
+        <div class="act-details">
+            <h1>New Task</h1>
+            <p>Fill in the details below to schedule your task.</p>
+        </div>
+
+        <form action="">
+
+            <div class="form-group">
+                <label for="name">Task Name</label>
+                <input type="text" name="task-name" id="name" placeholder="e.g. Read Bible ,Take Medication... ">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Task Description</label>
+                <textarea name="task description" id="description" rows="3"
+                    placeholder="e.g. i'll be reading 4 chapters of a book"></textarea>
+            </div>
+
+            <div class="form-group">
+                <span>Schedule Type</span>
+                <div class="type-sect">
+                    <div class="type-container selected" data-type="one-time">
+                        <div class="icn-container">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-calendar-days-icon lucide-calendar-days">
+                                <path d="M8 2v4" />
+                                <path d="M16 2v4" />
+                                <rect width="18" height="18" x="3" y="4" rx="2" />
+                                <path d="M3 10h18" />
+                                <path d="M8 14h.01" />
+                                <path d="M12 14h.01" />
+                                <path d="M16 14h.01" />
+                                <path d="M8 18h.01" />
+                                <path d="M12 18h.01" />
+                                <path d="M16 18h.01" />
+                            </svg>
+                        </div>
+                        <span>One Time</span>
+                        <p>A specific date</p>
+                    </div>
+                    <div class="type-container" data-type="everyday">
+                        <div class="icn-container">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-clock-icon lucide-clock">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg>
+                        </div>
+                        <span>Everyday</span>
+                        <p>Repeats daily</p>
+                    </div>
+                    <div class="type-container" data-type="specific-days">
+                        <div class="icn-container">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-calendar-clock-icon lucide-calendar-clock">
+                                <path d="M16 14v2.2l1.6 1" />
+                                <path d="M16 2v4" />
+                                <path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" />
+                                <path d="M3 10h5" />
+                                <path d="M8 2v4" />
+                                <circle cx="16" cy="16" r="6" />
+                            </svg>
+                        </div>
+                        <span>Specific Days</span>
+                        <p>Choose Weekdays</p>
+                    </div>
+                </div>
+            </div>
+            <!-- days of the week -->
+            <div class="form-group day" id="days-container">
+                <span>Days of the week</span>
+                <div class="days-cont">
+                    <div class="days mon" data-day='Monday'>Mon</div>
+                    <div class="days tue" data-day='Tuesday'>Tue</div>
+                    <div class="days wed" data-day='Wednsday'>Wed</div>
+                    <div class="days thu" data-day='Thursday'>Thu</div>
+                    <div class="days fri" data-day='Friday'>Fri</div>
+                    <div class="days sat" data-day='Saturday'>Sat</div>
+                    <div class="days sun" data-day='Sunday'>Sun</div>
+                </div>
+
+            </div>
+            <!-- date -->
+            <div class="form-group date" id="date-container">
+                <label for="date">Date</label>
+                <input type="date" name="scheduled-date" id="date">
+            </div>
+            <div id="dynamic-dayDate" class="dyn-con">
+                <div class="dynamic-selector">
+                    <div class="option">
+                        <span>Same time for all days</span>
+                    </div>
+                    <div class=" option selector">
+                        <span>Different time for all days</span>
+                    </div>
+                </div>
+            </div>
+            <!-- time -->
+            <div class="form-group time" id="time-container">
+                <label for="time">Time</label>
+                <input type="time" name="scheduled-date" id="time">
+            </div>
+            <button type="submit" class='ST-btn' id="save-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-plus-icon lucide-plus ST-icon">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                Save Task
+            </button>
+
+
+
+        </form>
+    </main>
+</body>
+
+</html>
