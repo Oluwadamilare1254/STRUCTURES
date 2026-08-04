@@ -1,5 +1,3 @@
-
-
 main {
     margin: 2rem 0;
     display: grid;
@@ -72,7 +70,7 @@ form {
 }
 
 label {
-    color: var(--color-text-muted);
+    color: var(--color-text);
     font-size: 0.9rem;
     font-weight: 400;
 }
@@ -149,64 +147,75 @@ textarea::placeholder {
     width: 20px;
     height: 20px;
 }
-.type-container span{
+
+.type-container span {
     color: var(--color-cont-text);
     font-size: 1rem;
-     font-weight: 500;
+    font-weight: 500;
 }
-.type-container p{
-    color:var(--color-cont-subtext);
+
+.type-container p {
+    color: var(--color-cont-subtext);
     font-size: 0.8rem;
-     font-weight: 400;
+    font-weight: 400;
 }
-.type-container.selected{
-    background-color:var(--color-cont-bg-selected);
-    border:1.5px solid var(--color-cont-border-selected);
-    
+
+.type-container.selected {
+    background-color: var(--color-cont-bg-selected);
+    border: 1.5px solid var(--color-cont-border-selected);
+
 }
-.type-container.selected span{
-    color:var(--color-cont-text-selected);
+
+.type-container.selected span {
+    color: var(--color-cont-text-selected);
 }
-.type-container.type-container.selected p{
-    color:var(--color-cont-subtext-selected);
+
+.type-container.type-container.selected p {
+    color: var(--color-cont-subtext-selected);
 }
+
 /* .specific-days{
     display: none;
     pointer-events: none;
 } */
-.days-cont{
+.days-cont {
     display: flex;
-    gap:1rem;
+    gap: 1rem;
     flex-wrap: wrap;
 }
-.days{
-    padding:8px 16px;
-    color:var(--color-text-muted);
+
+.days {
+    padding: 8px 16px;
+    color: var(--color-text-muted);
     background-color: var(--color-border);
     font-weight: 400;
     font-size: 1rem;
     border-radius: 15px;
+    cursor: pointer;
 }
-.days.selected{
-    color:var(--color-surface);
+
+.days.selected {
+    color: var(--color-surface);
     background-color: var(--color-primary);
 }
-.ST-btn{
+
+.ST-btn {
     display: flex;
-    gap:0.5rem;
+    gap: 0.5rem;
     align-items: center;
     justify-content: center;
     font-size: 1.2rem;
     font-weight: 400;
-    padding:0.75rem 1.5rem;
+    padding: 0.75rem 1.5rem;
     min-width: 100px;
     border-radius: 12px;
-    border:0;
-    color:var(--color-surface);
+    border: 0;
+    color: var(--color-surface);
     background-color: var(--color-primary);
-    cursor:pointer;
+    cursor: pointer;
 
 }
+
 /* .ST-icon{
    
 } */
@@ -214,52 +223,104 @@ textarea::placeholder {
     display: none;
     pointer-events: none;
 } */
-
-.dyn-con,.day,.is-hiding{
- overflow: hidden;
-  max-height: 0;
-  opacity: 0;
-  transition: max-height 0.3s ease, opacity 0.25s ease;  
+.dyn-input,
+.dyn-con,
+.day,
+.is-hiding {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.25s ease;
 }
+
 .is-visible {
-  max-height:500px;
-  opacity: 1;
-  
+    max-height: 1000px;
+    opacity: 1;
+
 }
 
 
 
 /* js Styling  */
 
-.date-container{
-    display:flex;
-    gap:8px;
+.date-container {
+    display: flex;
+    gap: 8px;
 }
 
-.dynamic-selector{
+.dynamic-selector {
     background-color: var(--color-cont-border);
     display: flex;
     padding: 16px 8px;
     justify-content: space-between;
     font-size: 0.8rem;
-    color:var(--color-text-muted);
+    color: var(--color-text-muted);
     font-weight: 500;
     border-radius: 15px;
-
-    
 }
 
-.selector{
-background-color: var(--color-surface);
-color:var(--color-primary);
-border-radius: 15px;
-font-weight: 500;
+.selector {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border-radius: 15px;
+    font-weight: 500;
 
 }
 
-.option{
-    padding:10px;
+.option {
+    padding: 16px;
     cursor: pointer;
     /* transition: all 0.4s ease; */
+
+}
+
+.dyn-con {
+    display: grid;
+    gap: 16px;
+    padding: 16px;
+    background-color: var(--color-surface);
+}
+
+.dyn-input-con{
+    display: grid;
+    gap:8px;
     
+    
+}
+
+.dyn-input {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dyn-input label {
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.dyn-input input {
+    width: 70%;
+    max-width: 300px;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--color-text);
+    outline: 0;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+}
+
+
+.dyn-input input::placeholder {
+    font-weight: 400;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.dyn-input input:focus {
+    outline: 1px solid var(--color-primary)
 }

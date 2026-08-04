@@ -141,28 +141,62 @@
                 <div class="days-cont">
                     <div class="days mon" data-day='Monday'>Mon</div>
                     <div class="days tue" data-day='Tuesday'>Tue</div>
-                    <div class="days wed" data-day='Wednsday'>Wed</div>
+                    <div class="days wed" data-day='Wednesday'>Wed</div>
                     <div class="days thu" data-day='Thursday'>Thu</div>
                     <div class="days fri" data-day='Friday'>Fri</div>
                     <div class="days sat" data-day='Saturday'>Sat</div>
                     <div class="days sun" data-day='Sunday'>Sun</div>
                 </div>
+            </div>
 
-            </div>
-            <!-- date -->
-            <div class="form-group date" id="date-container">
-                <label for="date">Date</label>
-                <input type="date" name="scheduled-date" id="date">
-            </div>
             <div id="dynamic-dayDate" class="dyn-con">
                 <div class="dynamic-selector">
-                    <div class="option">
+                    <div class="option same-time">
                         <span>Same time for all days</span>
                     </div>
                     <div class=" option selector">
                         <span>Different time for all days</span>
                     </div>
                 </div>
+                <div class="dyn-input-con">
+                    <div class="dyn-input" id="mon-con" > 
+                        <label for="mon">Monday</label>
+                        <input type="time" name="mon-time" id="mon">
+                    </div>
+                    <div class="dyn-input" id="tue-con"  >
+                        <label for="tue">Tueday</label>
+                        <input type="time" name="tue-time" id="tue">
+                    </div>
+                    <div class="dyn-input" id="wed-con">
+                        <label for="wed">Wednesday</label>
+                        <input type="time" name="wed-time" id="wed">
+                    </div>
+                    <div class="dyn-input" id="thu-con">
+                        <label for="thu">Thursday</label>
+                        <input type="time" name="thu-time" id="thu">
+                    </div>
+                    <div class="dyn-input" id="fri-con">
+                        <label for="fri">Friday</label>
+                        <input type="time" name="fri-time" id="fri">
+                    </div>
+                    <div class="dyn-input" id="sat-con">
+                        <label for="sat">Saturday</label>
+                        <input type="time" name="sat-time" id="sat">
+                    </div>
+                    <div class="dyn-input" id="sun-con">
+                        <label for="sun">Sunday</label>
+                        <input type="time" name="sun-time" id="sun">
+                    </div>
+                    <div class="dyn-input" id="sameTime-con">
+                        <label for="same">Time</label>
+                        <input type="time" name="same-time" id="same">
+                    </div>
+                </div>
+            </div>
+            <!-- date -->
+            <div class="form-group date" id="date-container">
+                <label for="date">Date</label>
+                <input type="date" name="scheduled-date" id="date">
             </div>
             <!-- time -->
             <div class="form-group time" id="time-container">
