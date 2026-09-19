@@ -2,8 +2,10 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     /* border:2px solid red; */
+   
+    
 }
 :root {
   --color-primary: #6D5DF6;
@@ -12,15 +14,18 @@
 
   --color-secondary: #22C1A8;
   --color-secondary-hover: #1A9C87;
+   --ink-soft:#5B6572;
 
-  --color-success: #3AB56E;
-  --color-warning: #F5A623;
-  --color-danger: #E5484D;
-  --color-info: #4B93F0;
+  --bgcolor-success: #f0fdf4 ;
+  --bgcolor-error:  #fef2f2;
+  --text-bg-color-success :#15803d;
+  --text-bg-color-error :#b91c1c;
+  
 
   --color-bg: #F7F7FA;
   --color-surface: #FFFFFF;
   --color-border: #E4E4E9;
+  --line:#E4E8EC;
   --color-text-muted: #6B6B76;
   --color-text: #1A1A22;
 
@@ -41,6 +46,16 @@
     /* subtle border when NOT selected */
     --color-cont-border-selected: #6D5DF6;
     /* full primary border when selected */
+
+
+    /* border radius pexels */
+    --btn-border-radius : 10px;
+    --small-radius : 8px;
+
+    /* transition  */
+    --transition : all 0.3s ease;
+
+     --shadow: 0 1px 2px rgba(23,27,33,.04), 0 8px 24px -12px rgba(23,27,33,.12);
 }
 
 [data-theme="dark"] {
@@ -64,7 +79,7 @@ body {
 }
 header{
     width:100%;
-    padding:1rem;
+    padding:16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -81,11 +96,11 @@ header{
     width:40px;
     height:40px;
     background-color: var(--color-primary);
-    border-radius: 10px;
+    border-radius: var(--small-radius);
     display: flex;
     align-items: center;
     justify-content: center;
-    color:var(--color-surface)
+    color:var(--color-surface);
 }
 .logo svg{
     width:25px;
@@ -93,14 +108,14 @@ header{
     
 }
 .logo-txt{
-    font-size: clamp(1.1rem,1.5vw,1.5rem);
+    font-size: clamp(1.2rem,1.5vw,2rem);
     color:var(--color-text);
     font-weight: 600;
 }
 
 .icons{
      display: flex;
-    gap:16px;
+     gap:16px;
 }
 .icn-bg{
     width:40px;
@@ -108,11 +123,17 @@ header{
     display: flex;
     justify-content:center;
     align-items: center;
-    border-radius:10px;
+    border-radius:var(--small-radius);
+    color:var(--color-text-muted);
+    transition: var(--transition);
+    
 
 }
 .icn-bg.active{
 background-color: var(--color-primary);
 color:var(--color-surface);
-
+}
+.icn-bg:hover{
+color: var(--color-text);
+background: var(--color-surface);
 }
