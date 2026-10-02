@@ -1,15 +1,19 @@
 body{
  background-color: var(--color-surface);
+ 
 }
 
 
 main {
+    max-width: 600px;
+  margin: 0 auto;
   background-color:var(--color-bg);
   border-radius: var(--btn-border-radius);
   width:100%;
-  padding: 32px 0;
+  padding: 32px 32px;
   display: grid;
   gap: 32px;
+  
 }
 .pop-alert {
   display: flex;
@@ -57,6 +61,8 @@ main {
 }
 
 .page-view {
+  width: 100%;
+  
   display: flex;
   gap: 8px;
   padding: 0 16px;
@@ -85,6 +91,8 @@ main {
 }
 
 .act-details {
+  width: 100%;
+ 
   padding: 0 16px;
   display: flex;
   flex-direction: column;
@@ -104,6 +112,8 @@ main {
 }
 
 form {
+  width: 100%;
+
   padding: 0 16px;
   display: grid;
   gap: 16px;
@@ -114,8 +124,7 @@ form {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 0 auto; 
-  position: relative;
+  
 }
 
 label {
@@ -139,6 +148,7 @@ label {
   color: var(--color-text);
   outline: 0;
   border-radius: var(--btn-border-radius);
+  background-color: var(--color-bg);
   border: 1px solid var(--color-border);
 }
 
@@ -244,30 +254,12 @@ opacity: 1;
   background-color: var(--color-primary);
 }
 
-.ST-btn {
-  width:100%;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  font-weight: 400;
-  padding: 0.75rem 1.5rem;
-  min-width: 100px;
-  border-radius: var(--btn-border-radius);
-  border:0;
-  color: var(--color-surface);
+.ST-btn{
   background-color: var(--color-primary);
-}
-.ST-btn:disabled{
-  opacity: 0.5;
-  cursor:not-allowed;
+  color: var(--color-cont-bg);
 }
 
-.ST-btn:enabled{
-  opacity: 1;
-  cursor: pointer;
-}
+
 .day,
 .dyn-con,
 .dyn-input,
@@ -358,18 +350,5 @@ opacity: 1;
   outline: 1px solid var(--color-primary);
 }
 
-@media screen and (min-width:500px) {
-  main{
-    max-width: 500px;
-    margin: 0 auto;
 
-  }
-}
-@media screen and (min-width:1024px) {
-  main{
-    max-width: 632px;
-    margin: 32px auto;
-    padding:32px 16px;
 
-  }
-}

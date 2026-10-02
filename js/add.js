@@ -280,42 +280,31 @@ function showAlert(cls, msg) {
 }
 
 closeXMark.addEventListener("click", () => {
-  console.log("clicked");
+
   // remove element
   popAlert.classList.remove("error");
 });
 
-let taskDetails = JSON.parse(localStorage.getItem("task-details")) || [];
-console.log(taskDetails);
-function addNewDetail(type) {
-  console.log(getTimeType());
-  const newTask = {
-    "task-name": localStorage.getItem("task-name"),
-    "task-desc": localStorage.getItem("task-desc"),
-    "schedule-type": type,
-    "task-date": "",
-    "task-time": "",
-    "task-days": "",
-    "diffTask-time": "",
-  };
-  if (type === "one-time") {
-    newTask["task-date"] = localStorage.getItem("task-date");
-    newTask["task-time"] = localStorage.getItem("task-time");
-  } else if (type === "everyday") {
-    newTask["task-time"] = localStorage.getItem("task-time");
-  } else if (type === "specific-days") {
-    console.log(getTimeType);
-    if (getTimeType()) {
-      newTask["task-time"] = localStorage.getItem("task-time");
-      newTask["task-days"] = JSON.parse(localStorage.getItem("days"));
-     
-    } else {
-      newTask["task-days"] = JSON.parse(localStorage.getItem("days"));
-      newTask["diffTask-time"] = JSON.parse(localStorage.getItem("diff-time"));
-    }
+function validate_constant_taskname_taskdesc(taskName, taskDesc) {
+  let isNameAndDescriptionValid = false;
+  if (taskName !== "") {
+    // store the task-name details
+    localStorage.setItem("task-name", taskName);
+  } else {
+    // show error
+    // return
+    showAlert("error", "Task name cannot be blank");
+    return;
   }
-  taskDetails.push(newTask);
-  localStorage.setItem("task-details", JSON.stringify(taskDetails));
+  
+  if (taskDesc !== "") {
+    localStorage.setItem("task-desc", taskDesc);
+    isNameAndDescriptionValid = true;
+  } else {
+    showAlert("error", "Task description cannot be blank");
+    return;
+  }
+  return isNameAndDescriptionValid;
 }
 
 // this function checks schedule type
@@ -329,7 +318,6 @@ function checkScheduleType(type) {
   if (oneTimeSchedule.classList.contains("selected")) {
     // check if time input is empty or date input is empty and specifically point user attention to it
     if (taskDateValue !== "") {
-      isUserValid = true;
       localStorage.setItem("task-date", taskDateValue);
     } else {
       showAlert("error", "set a date for your task");
@@ -340,26 +328,28 @@ function checkScheduleType(type) {
       localStorage.setItem("task-time", taskTimeValue);
     } else {
       showAlert("error", "Set a time for your task");
+      return
     }
     addNewDetail(type);
     return isUserValid;
   } else if (type === "everyday") {
     if (taskTimeValue !== "") {
-      isUserValid = true;
       localStorage.setItem("task-time", taskTimeValue);
-      addNewDetail(type);
-      return isUserValid;
+      isUserValid = true;
     } else {
       showAlert("error", "set a time for your task");
+      return;
     }
+      addNewDetail(type);
+      return isUserValid;
   } else if (type === "specific-days") {
-    // check if any day is selected
     let scheduledDays = [];
+    
     // get day that are picked
     const dayValue = [...getDays()];
     // check if any day is selected
     const isAnyDaySelected = [...days].some((isSelected) =>
-      isSelected.classList.contains("selected"),
+      isSelected.classList.contains("selected")
     );
 
     if (sameTimeType) {
@@ -378,6 +368,7 @@ function checkScheduleType(type) {
         return isUserValid;
       } else {
         showAlert("error", "select a day");
+        return ;
       }
     } else if (!sameTimeType) {
       let diffTimeValues = [];
@@ -400,39 +391,61 @@ function checkScheduleType(type) {
         }
         localStorage.setItem("days", JSON.stringify(scheduledDays));
         localStorage.setItem("diff-time", JSON.stringify(diffTimeValues));
-        console.log(diffTimeValues);
-        console.log(scheduledDays);
         addNewDetail(type);
         return isUserValid;
       }
     } else {
       showAlert("error", "select a day");
+      return ;
     }
   }
 }
-
-function validate_constant_taskname_taskdesc(taskName, taskDesc) {
-  let isNameAndDescriptionValid = false;
-  if (taskName !== "") {
-    // show success
-    // add success class
-    isNameAndDescriptionValid = true;
-    localStorage.setItem("task-name", taskName);
-  } else {
-    // show error
-    // add error class
-    showAlert("error", "Task name cannot be blank");
-    return;
+// AI suggestion 
+function safeParse(key, fallback = []) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
   }
-
-  if (taskDesc !== "") {
-    isNameAndDescriptionValid = true;
-    localStorage.setItem("task-desc", taskDesc);
-  } else {
-    showAlert("error", "Task description cannot be blank");
-  }
-  return isNameAndDescriptionValid;
 }
+const taskDetails = safeParse('task-details');
+
+// // keys used as scratch space while building a task
+const TEMP_KEYS = ['task-name','task-desc','task-date', 'task-time', 'task-days', 'diffTask-time'];
+// // clears storage of TEMP_KEYS after being saved 
+function clearStorage(){
+  TEMP_KEYS.forEach(key=> localStorage.removeItem(key));
+};
+function addNewDetail(type) {
+  
+  const form  = {
+    name: localStorage.getItem("task-name"),
+    desc: localStorage.getItem("task-desc"),
+    date: localStorage.getItem("task-date"),
+    time: localStorage.getItem("task-time"),
+    days: safeParse("days", []),
+    diffTime: safeParse("diff-time", []),
+  }
+  const newTask = {
+    id: crypto.randomUUID(),
+    "taskName": localStorage.getItem("task-name"),
+    "taskDesc": localStorage.getItem("task-desc"),
+    "scheduleType": type
+  };
+
+  const builders = {
+    'one-time': ()=> ({taskDate : form.date , taskTime : form.time}),
+    'everyday': ()=> ({ taskTime : form.time}),
+    'specific-days': ()=> getTimeType() ? {taskTime :form.time,taskDays :form.days } : { diffTaskTime : form.diffTime,taskDays :form.days}
+  }
+
+
+   Object.assign(newTask, builders[type]?.() ?? {});
+  taskDetails.push(newTask);
+  localStorage.setItem("task-details", JSON.stringify(taskDetails));
+  clearStorage();
+}
+
 
 form.addEventListener("submit", (e) => {
   // prevent browser from refreshing when button is clicked
@@ -444,7 +457,7 @@ form.addEventListener("submit", (e) => {
 
   // get schedule type variable;
   const scheduleTypeValue = getScheduleType();
-  console.log(scheduleTypeValue);
+ 
 
   // function to validate the task-name and task description
   const isTaskNameAndDescriptionValid = validate_constant_taskname_taskdesc(
@@ -452,7 +465,12 @@ form.addEventListener("submit", (e) => {
     taskDescValue,
   );
   if (isTaskNameAndDescriptionValid) {
-    checkScheduleType(scheduleTypeValue);
-  }
+  const isUserInputValid =  checkScheduleType(scheduleTypeValue);
+   isUserInputValid ? window.location.href = 'view.html' : '';  
+  };
+  // make the page scroll to the top
 });
+
+
 // localStorage.clear();
+
