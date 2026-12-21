@@ -5,151 +5,124 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Home Page</title>
-  <link rel="stylesheet" href="./css/general.css" />
-  <link rel="stylesheet" href="./css/main.css" />
-  <script defer src="./js/general.js"></script>
+  <!-- applies the saved or system theme before first paint (no light flash) -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/css/general.css" />
+  <link rel="stylesheet" href="./assets/css/main.css" />
+  <script defer src="./JavaScript/general.js"></script>
 </head>
 
 <body>
-  <header>
-    <!-- logo and name container  -->
-    <div class="brdlogo-name">
-      <!-- logo container  -->
-      <div class="logo">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-          class="lucide lucide-square-check-big-icon lucide-square-check-big" aria-hidden="true">
-          <path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344" />
-          <path d="m9 11 3 3L22 4" />
+  <!--
+  Replace the whole <header>...</header> on each page with this.
+  Keep <div class="backdrop" id="backdrop"></div> where it already is.
+  On each page, move  class="... selected" aria-current="page"
+  to that page's own link (shown here for Add Task).
+-->
+<header>
+  <!-- brand -->
+  <a href="index.html" class="brdlogo-name" aria-label="Task Scheduler home">
+    <span class="logo">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344" />
+        <path d="m9 11 3 3L22 4" />
+      </svg>
+    </span>
+    <span class="logo-txt">Task Scheduler</span>
+  </a>
+
+  <!-- navigation: drawer below 1024px, inline in the header above -->
+  <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+    <ul>
+      <li>
+        <a href="index.html" class="link-btn nav-link selected" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+          </svg>
+          Home
+        </a>
+      </li>
+      <li>
+        <a href="add.html" class="link-btn nav-link">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          Add Task
+        </a>
+      </li>
+      <li>
+        <a href="view.html" class="link-btn nav-link">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+            <path d="M2 6h4" />
+            <path d="M2 10h4" />
+            <path d="M2 14h4" />
+            <path d="M2 18h4" />
+            <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+          </svg>
+          View Task
+        </a>
+      </li>
+      
+  </nav>
+
+    <!-- right side of the header -->
+  <div class="header-actions">
+   <!-- theme toggle: same names and ids your JS already uses -->
+    <div class="mode-container" role="group" aria-label="Theme mode">
+      <button type="button" aria-label="Switch to dark mode" name="theme-btn" data-name="dark" id="dark-mode">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 5h4" />
+          <path d="M20 3v4" />
+          <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
         </svg>
-      </div>
-      <!-- brand name  -->
-      <span class="logo-txt">Task Scheduler</span>
+      </button>
+      <button type="button" aria-label="Switch to light mode" name="theme-btn" data-name="light" id="light-mode">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+      </button>
     </div>
-    <!-- nav icons  -->
-    <nav aria-label="main navigation">
-      <ul>
-        <li>
-          <a href="index.html" class="selected link-btn nav-link">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-              stroke="currentColor" class="size-6 nav-svg" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-            </svg>
-            Home
-          </a>
-        </li>
-        <li>
-          <a href="add.html" class="link-btn nav-link">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-              stroke="currentColor" class="size-6 nav-svg" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-            </svg>
-            Add Task</a>
-        </li>
-        <li>
-          <a href="view.html" class="link-btn nav-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-notebook-pen-icon lucide-notebook-pen nav-svg" aria-hidden="true">
-              <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
-              <path d="M2 6h4" />
-              <path d="M2 10h4" />
-              <path d="M2 14h4" />
-              <path d="M2 18h4" />
-              <path
-                d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
-            </svg>
-            View Task
-          </a>
-        </li>
-      </ul>
-      <div class="divider" aria-hidden="true"></div>
-      <ul class="btn-auth">
-        <li>
-          <a href="login.html" class="link-btn auth">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-user-key preview-icon nav-svg" aria-hidden="true">
-              <path d="M20 11v6" />
-              <path d="M20 13h2" />
-              <path d="M3 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 2.072.578" />
-              <circle cx="10" cy="7" r="4" />
-              <circle cx="20" cy="19" r="2" />
-            </svg>Log in
-          </a>
-        </li>
-        <li>
-          <a href="signup.html" class="link-btn auth">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-user-plus preview-icon nav-svg">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <line x1="19" x2="19" y1="8" y2="14" />
-              <line x1="22" x2="16" y1="11" y2="11" />
-            </svg>Sign Up
-          </a>
 
-        </li>
-      </ul>
-      <div class="divider"></div>
-      <div class="mode-toggle">
-        <span id="theme-group-label">Theme Mode.</span>
-        <div class="mode-container" role="group" aria-labelledby="theme-group-label">
-          <button type="button" aria-label="switch to dark mode" name="theme-btn" data-name="dark" id="dark-mode">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-moon-star preview-icon" aria-hidden="true">
-              <path d="M18 5h4" />
-              <path d="M20 3v4" />
-              <path
-                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
-            </svg>
-          </button>
-          <button type="button" aria-label="switch to light mode" name="theme-btn" data-name="light" id="light-mode">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-              class="lucide lucide-sun preview-icon" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2" />
-              <path d="M12 20v2" />
-              <path d="m4.93 4.93 1.41 1.41" />
-              <path d="m17.66 17.66 1.41 1.41" />
-              <path d="M2 12h2" />
-              <path d="M20 12h2" />
-              <path d="m6.34 17.66-1.41 1.41" />
-              <path d="m19.07 4.93-1.41 1.41" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </nav>
-    <button type="button" class="hamburger-btn">
-      <div class="container" onclick="myFunction(this)">
-        <div class="bar1"></div>
-        <div class="bar2"></div>
-        <div class="bar3"></div>
-      </div>
+    <!-- menu button (below 1024px) -->
+    <button type="button" class="hamburger-btn" id="hamburger-icon"
+      aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
     </button>
+  </div>
+</header>
 
-  </header>
   <main>
     <!-- hero section icon  -->
     <section class="hr-section">
-     <span class="hero__eyebrow">Built for Visionaries</span>
+      <span class="hero__eyebrow">Built for Visionaries</span>
       <!-- Call-to-action text  -->
-      <div class="CTA-txt">
-        <h1 aria-label="structure your schedule,multiply your Productivity">
-          <span>Structure your Schedule</span>
-          <br>
-          <span class="hero__accent">Multiply your Productivity</span>
-        </h1>
+      <hgroup class="CTA-txt">
+        <h1 aria-label="structure your schedule,multiply your Productivity">Structure your schedule, increase productivity</h1>
         <p>
           Create one-time reminders or set recurring schedules for any day of
           the week. Simple, fast, and always at a glance
         </p>
-      </div>
+      </hgroup>
       <!-- Call-to-action button  -->
       <div class="A-btn">
         <a href="add.html" class="link-btn ct-btn">
@@ -219,6 +192,6 @@
       </div>
     </div>
   </main>
+  <div class="backdrop" id="backdrop"></div>
 </body>
-
 </html>

@@ -1,0 +1,633 @@
+/* ==========================================================
+   general.css
+   1. Reset
+   2. Design tokens (light, dark, legacy aliases)
+   3. Base
+   4. Header
+   5. Navigation (drawer on small screens, inline in the header on wide)
+   6. Breakpoints and motion
+
+   Theme switching: [data-theme="dark"] on <html> (or <body>).
+   Light is the default. Components should only use the
+   semantic --color-* tokens below, never raw hex values.
+   ========================================================== */
+
+/* ---------- 1. Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  /* border:1px solid red; */
+}
+
+/* ==========================================================
+   2. Design tokens
+   ========================================================== */
+
+/* ----- Light theme (default) ----- */
+:root {
+  --font-main: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  color-scheme: light;
+
+  /* Layout and shape (theme independent) */
+  --header-h: 70px;
+  --btn-border-radius: 10px;
+  --small-radius: 8px;
+  --normal-svg: 20px;
+  --smaller-svg: 15px;
+  --transition: all 0.3s ease-in-out;
+
+  /* Surfaces: page 60%, cards white */
+  --color-background: #F8FAF7;          /* Warm Ivory: page */
+  --color-surface: #FFFFFF;             /* Pure White: cards, header, nav drawer */
+  --color-surface-elevated: #FFFFFF;    /* menus, popovers (lifted by shadow) */
+  --color-surface-inset: #F8FAF7;       /* fields and wells sitting inside a card */
+  --color-hover: #EEF4F0;               /* neutral hover wash */
+  --color-overlay: rgb(17 28 24 / 0.5); /* drawer backdrop */
+
+  /* Text */
+  --color-text-primary: #24332D;        /* Soft Charcoal */
+  --color-text-secondary: #5F6D65;      /* Quiet Sage, darkened: #728078 is only 3.9:1 */
+  --color-text-disabled: #8B978F;
+
+  /* Borders */
+  --color-border: #E2E9E4;              /* Soft Border: cards, dividers (decorative) */
+  --color-border-control: #859389;      /* inputs and outlined buttons (3:1 needed) */
+
+  /* Brand action: the 10% */
+  --color-brand-primary: #246B57;       /* Grounded Green */
+  --color-brand-hover: #194C40;         /* Deep Forest */
+  --color-brand-active: #143D33;
+  --color-on-brand: #FFFFFF;            /* text/icons on brand fills */
+
+  /* Selected and supportive areas: the 30% */
+  --color-selected-bg: #DDF3E7;         /* Fresh Mint */
+  --color-selected-text: #194C40;
+  --color-selected-text-secondary: #246B57;
+  --color-selected-border: #246B57;
+
+  /* Progress */
+  --color-progress: #318363;            /* Growth Green */
+  --color-progress-background: #DDF3E7;
+
+  /* Achievement: use sparingly. Amber is a fill, never text on white. */
+  --color-achievement: #E9AE52;         /* Achievement Amber */
+  --color-on-achievement: #24332D;      /* text on amber fills */
+  --color-achievement-background: #FBEFD6;
+  --color-achievement-text: #7A4F08;
+
+  /* Status */
+  --color-success-bg: #DDF3E7;
+  --color-success-text: #194C40;
+  --color-warning-bg: #FBEFD6;
+  --color-warning-text: #7A4F08;
+  --color-error-bg: #FEF2F2;
+  --color-error-text: #B91C1C;          /* real errors only */
+  --color-info-bg: #E6F0F5;
+  --color-info-text: #245A73;
+
+  /* Missed or paused tasks: calm and neutral, never red */
+  --color-missed-bg: #EEF4F0;
+  --color-missed-text: #24332D;
+  --color-missed-border: #859389;
+
+  /* Interaction states */
+  --color-focus: #246B57;
+  --color-focus-ring: rgb(36 107 87 / 0.25);
+  --color-disabled-bg: #E9EEEA;
+  --color-disabled-text: #8B978F;
+
+  /* Effects */
+  --shadow: 0 1px 2px rgb(36 51 45 / 0.05), 0 12px 32px -14px rgb(36 51 45 / 0.18);
+  --shadow-raised: 0 8px 20px -10px rgb(36 51 45 / 0.25);
+  --shadow-action: 0 8px 20px -8px rgb(36 107 87 / 0.5);
+  --shadow-drawer: 0 0 40px rgb(0 0 0 / 0.25);
+}
+
+/* ----- Dark theme: a designed palette, not an inversion ----- */
+[data-theme="dark"] {
+  color-scheme: dark; /* native date/time pickers and scrollbars follow */
+
+  --color-background: #111C18;
+  --color-surface: #1B2923;
+  --color-surface-elevated: #24352D;
+  --color-surface-inset: #111C18;
+  --color-hover: #24352D;
+  --color-overlay: rgb(0 0 0 / 0.6);
+
+  --color-text-primary: #EAF2ED;
+  --color-text-secondary: #A5B5AA;
+  --color-text-disabled: #6B7A71;
+
+  --color-border: #34473C;
+  --color-border-control: #6F8478;
+
+  --color-brand-primary: #78C7A5;
+  --color-brand-hover: #94D6BB;
+  --color-brand-active: #62B592;
+  --color-on-brand: #0E1A15;            /* white on this green is only 2:1 */
+
+  --color-selected-bg: #29483A;
+  --color-selected-text: #EAF2ED;
+  --color-selected-text-secondary: #9FD4BA;
+  --color-selected-border: #78C7A5;
+
+  --color-progress: #5DB592;
+  --color-progress-background: #29483A;
+
+  --color-achievement: #F0BE70;
+  --color-on-achievement: #1A1409;
+  --color-achievement-background: #3A2F1A;
+  --color-achievement-text: #F0BE70;
+
+  --color-success-bg: #213D30;
+  --color-success-text: #A9DCC1;
+  --color-warning-bg: #3A2F1A;
+  --color-warning-text: #F0BE70;
+  --color-error-bg: #3A1515;
+  --color-error-text: #F87171;
+  --color-info-bg: #1D3340;
+  --color-info-text: #9CCBE3;
+
+  --color-missed-bg: #24352D;
+  --color-missed-text: #EAF2ED;
+  --color-missed-border: #6F8478;
+
+  --color-focus: #78C7A5;
+  --color-focus-ring: rgb(120 199 165 / 0.35);
+  --color-disabled-bg: #24302A;
+  --color-disabled-text: #6B7A71;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -14px rgb(0 0 0 / 0.6);
+  --shadow-raised: 0 8px 20px -10px rgb(0 0 0 / 0.6);
+  --shadow-action: 0 8px 20px -8px rgb(0 0 0 / 0.6);
+  --shadow-drawer: 0 0 40px rgb(0 0 0 / 0.55);
+}
+
+/* ----- Legacy names, so pages not yet migrated keep working.
+         Declared on [data-theme] as well so they re-resolve
+         wherever the theme attribute is placed. ----- */
+:root,
+[data-theme] {
+  --color-bg: var(--color-background);
+  --color-text: var(--color-text-primary);
+  --color-text-muted: var(--color-text-secondary);
+  --color-primary: var(--color-brand-primary);
+  --color-primary-hover: var(--color-brand-hover);
+  --color-primary-tint: var(--color-progress-background);
+  --color-secondary: var(--color-progress);
+  --color-secondary-hover: var(--color-brand-hover);
+  --ink-soft: var(--color-text-secondary);
+  --line: var(--color-border);
+
+  --bgcolor-success: var(--color-success-bg);
+  --bgcolor-error: var(--color-error-bg);
+  --text-bg-color-success: var(--color-success-text);
+  --text-bg-color-error: var(--color-error-text);
+
+  --color-cont-bg: var(--color-surface);
+  --color-cont-bg-selected: var(--color-selected-bg);
+  --color-cont-text: var(--color-text-primary);
+  --color-cont-text-selected: var(--color-selected-text);
+  --color-cont-subtext: var(--color-text-secondary);
+  --color-cont-subtext-selected: var(--color-selected-text-secondary);
+  --color-cont-border: var(--color-border);
+  --color-cont-border-selected: var(--color-selected-border);
+  --color-cont-primary: var(--color-brand-primary);
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url(../Fonts/Satoshi-Variable.woff2) format('woff2-variations'),
+       url('../Fonts/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../Fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ==========================================================
+   3. Base
+   ========================================================== */
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin-top: var(--header-h);
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100dvh - var(--header-h));
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+h1,h2,h3,h4,h5,h6{
+  font-family:'Satoshi', sans-serif;
+}
+svg {
+  width: var(--normal-svg);
+  height: var(--normal-svg);
+  line-height: 1.5;
+}
+
+/* shared look for inline icons, so the HTML only needs the paths */
+.icon {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+a {
+  font-size: clamp(1.07rem, 1.3vw, 1.3rem);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+li {
+  display: flex;
+}
+
+button,
+.link-btn {
+  border: 2px solid transparent;
+  border-radius: var(--btn-border-radius);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-family: inherit;
+  line-height: 1.5;
+  gap: 4px;
+  transition: var(--transition);
+}
+
+button:hover,
+.link-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* disabled: clearly different from hover and idle, no lift */
+button:disabled,
+button:disabled:hover {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* kept global because other pages may use it */
+.selected {
+  color: var(--color-brand-primary);
+}
+
+.selected:hover {
+  color: var(--color-brand-hover);
+}
+
+.divider {
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* ==========================================================
+   4. Header
+   ========================================================== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1002;
+  width: 100%;
+  height: var(--header-h);
+  padding: 0 clamp(12px, 3vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brdlogo-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: inherit;
+}
+
+.brdlogo-name:hover {
+  transform: none;
+}
+
+.logo {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-brand-primary);
+  color: var(--color-on-brand);
+  border-radius: var(--small-radius);
+}
+
+.logo-txt {
+  font-family: 'Satoshi', sans-serif;
+  font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+
+
+/* ---------- Theme toggle (compact pill) ---------- */
+.mode-container {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background-color: var(--color-surface-inset);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.mode-container button {
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.mode-container button:hover {
+  transform: none;
+  color: var(--color-text-primary);
+  background-color: var(--color-hover);
+}
+
+.mode-container svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* active mode (your JS adds .select) */
+button[name='theme-btn'].select {
+  background-color: var(--color-brand-primary);
+  color: var(--color-on-brand);
+}
+
+.mode-container button.select:hover {
+  background-color: var(--color-brand-hover);
+  color: var(--color-on-brand);
+}
+
+/* ---------- Menu button ---------- */
+.hamburger-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background-color: transparent;
+}
+
+.hamburger-btn:hover {
+  transform: none;
+  background-color: var(--color-hover);
+}
+
+.bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-text-primary);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.hamburger-btn.change .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger-btn.change .bar:nth-child(2) { opacity: 0; }
+.hamburger-btn.change .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ==========================================================
+   5. Navigation
+      below 1024px: slide-in drawer opened by the menu button
+      1024px and up: links sit inline in the header (see section 6)
+   ========================================================== */
+.main-nav {
+  position: fixed;
+  top: var(--header-h);
+  bottom: 0;
+  left: 0;
+  z-index: 1002;
+  width: min(84vw, 320px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 14px calc(20px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.28s;
+}
+
+.main-nav.open {
+  transform: none;
+  visibility: visible;
+  box-shadow: var(--shadow-drawer);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+}
+
+.main-nav ul {
+  gap: 4px;
+}
+
+.nav-link {
+  position: relative;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  transform: none;
+  color: var(--color-text-primary);
+  background-color: var(--color-hover);
+}
+
+/* current page: mint pill + green accent bar */
+.nav-link.selected,
+.nav-link[aria-current="page"],
+.nav-link.selected:hover,
+.nav-link[aria-current="page"]:hover {
+  font-weight: 600;
+  color: var(--color-selected-text);
+  background-color: var(--color-selected-bg);
+}
+
+.nav-link.selected::before,
+.nav-link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background-color: var(--color-brand-primary);
+}
+
+
+
+/* ---------- Backdrop ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--color-overlay);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================================
+   6. Breakpoints and motion
+   ========================================================== */
+@media (min-width: 640px) {
+
+}
+
+/* wide screens: navigation moves into the header.
+   Visual order is brand | links | actions. Move the <nav> before
+   .header-actions in the HTML (see header.html) so the keyboard
+   order matches; `order` keeps the old markup working meanwhile. */
+@media (min-width: 1024px) {
+  .brdlogo-name {
+    order: 1;
+  }
+
+  .main-nav {
+    order: 2;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    gap: 0;
+    padding: 0;
+    margin-left: clamp(16px, 3vw, 40px);
+    overflow: visible;
+    background: transparent;
+    border-right: 0;
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .main-nav ul {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .nav-link {
+    width: auto;
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+
+  /* the mint pill already marks the current page; no side bar needed */
+  .nav-link.selected::before,
+  .nav-link[aria-current="page"]::before {
+    display: none;
+  }
+
+  .header-actions {
+    order: 3;
+  }
+
+  .hamburger-btn,
+  .backdrop {
+    display: none;
+  }
+  .hr-section{
+    width:50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-nav,
+  .main-nav.open,
+  .backdrop,
+  .bar {
+    transition: none;
+  }
+
+  button:hover,
+  .link-btn:hover {
+    transform: none;
+  }
+}

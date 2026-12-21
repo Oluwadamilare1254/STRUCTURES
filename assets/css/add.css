@@ -1,0 +1,500 @@
+/* ==========================================================
+   add.css — Add Task page
+   Colours come only from the semantic tokens in general.css,
+   so light and dark themes work without any overrides here.
+   Class hooks used by add.js:
+     .active   schedule type card
+     .selected day pill
+     .selector same / different time option
+   ========================================================== */
+
+body {
+  padding: clamp(16px, 4vw, 32px) clamp(12px, 3vw, 24px) 48px;
+}
+
+/* ---------- Page card ---------- */
+main {
+  width: 100%;
+  max-width: 600px;
+  min-width: 300px;
+  margin: 0 auto;
+  display: grid;
+  gap: 28px;
+  padding: clamp(1.4rem, 3vw, 2.5rem);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--btn-border-radius) * 1.5);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Alerts ---------- */
+.space-around {
+  padding: 0 16px;
+  max-height: 0;
+}
+
+.pop-alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 500px;
+  padding: 14px 16px;
+  border-radius: var(--btn-border-radius);
+  box-shadow: var(--shadow-raised);
+  transform: translateY(-25px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  
+}
+
+.error,
+.success {
+  opacity: 1;
+  transform: translateY(10px);
+  max-height: 300px;
+  pointer-events: all;
+}
+
+.error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+  border-color: var(--color-error-text);
+}
+
+.success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+  border-color: var(--color-success-text);
+}
+
+#msg {
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-weight: 500;
+}
+
+#close-xmark {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+
+#close-xmark:hover {
+  opacity: 1;
+}
+
+/* ---------- Breadcrumb ---------- */
+.page-view {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.page-view a {
+  color: var(--color-text-secondary);
+  transition: color 0.15s ease;
+}
+
+.page-view a:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+
+.page-view span {
+  color: var(--color-text-secondary);
+}
+
+.current-page {
+  color: var(--color-text-primary);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+/* ---------- Heading ---------- */
+.act-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.act-details h1 {
+  font-size: clamp(1.6rem, 2vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.act-details p {
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Form ---------- */
+form {
+  width: 100%;
+  display: grid;
+  gap: 26px;
+}
+
+.form-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label,
+.form-group > span {
+  color: var(--color-text-primary);
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  font-weight: 500;
+}
+
+/* Inputs, textarea, time and date share one look.
+   The border uses the control colour so the field edge meets 3:1. */
+.form-group input,
+.form-group textarea,
+.dyn-input input {
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: clamp(1rem, 1.1vw, 1.1rem);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-inset);
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--btn-border-radius);
+  outline: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dyn-input input {
+  background-color: var(--color-surface);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.5;
+}
+
+input[type="date"],
+input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  line-height: 1.5;
+  min-height: 3rem;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder,
+.dyn-input input::placeholder {
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+}
+
+.form-group input:hover,
+.form-group textarea:hover,
+.dyn-input input:hover {
+  border-color: var(--color-text-secondary);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.dyn-input input:focus {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+/* ---------- Schedule type cards ---------- */
+.type-sect {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.type-container {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 100px;
+  padding: 16px;
+  background-color: var(--color-surface-inset);
+  border: 1px solid var(--color-border);
+  border-radius: var(--btn-border-radius);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+    transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.type-container:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-brand-primary);
+  box-shadow: var(--shadow-raised);
+}
+
+/* icon tile: quiet mint by default, solid green only when chosen */
+.icn-container {
+  width: fit-content;
+  padding: 8px;
+  margin-bottom: 4px;
+  border-radius: var(--small-radius);
+  background-color: var(--color-progress-background);
+  color: var(--color-brand-primary);
+  line-height: 0;
+}
+
+.type-container span {
+  color: var(--color-text-primary);
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  font-weight: 600;
+}
+
+.type-container p {
+  color: var(--color-text-secondary);
+  font-size: clamp(0.8rem, 1vw, 0.95rem);
+  font-weight: 400;
+}
+
+.type-container.active {
+  background-color: var(--color-selected-bg);
+  border-color: var(--color-selected-border);
+  box-shadow: 0 0 0 1px var(--color-selected-border);
+}
+
+.type-container.active .icn-container {
+  background-color: var(--color-brand-primary);
+  color: var(--color-on-brand);
+}
+
+.type-container.active span {
+  color: var(--color-selected-text);
+}
+
+.type-container.active p {
+  color: var(--color-selected-text-secondary);
+}
+
+/* check badge: the selection is shown by a mark, not by colour alone.
+   Circle and tick are separate layers so the tick follows --color-on-brand
+   in both themes. */
+.type-container.active::before,
+.type-container.active::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 18px;
+  height: 18px;
+}
+
+.type-container.active::after {
+  border-radius: 50%;
+  background-color: var(--color-brand-primary);
+}
+
+.type-container.active::before {
+  z-index: 1;
+  background-color: var(--color-on-brand);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* ---------- Day pills ---------- */
+.days-cont {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.days {
+  padding: 9px 18px;
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-inset);
+  border: 1px solid var(--color-border-control);
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease, transform 0.1s ease;
+}
+
+.days:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-hover);
+}
+
+.days:active {
+  transform: scale(0.96);
+}
+
+.days.selected,
+.days.selected:hover {
+  color: var(--color-on-brand);
+  background-color: var(--color-brand-primary);
+  border-color: var(--color-brand-primary);
+}
+
+/* ---------- Same / different time switch ---------- */
+.dyn-con {
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background-color: var(--color-surface-inset);
+  border: 1px solid var(--color-border);
+  border-radius: var(--btn-border-radius);
+}
+
+.dynamic-selector {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--btn-border-radius) + 4px);
+}
+
+.option {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: clamp(0.8rem, 1vw, 0.95rem);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  border-radius: var(--btn-border-radius);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.option:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-hover);
+}
+
+/* add.js puts .selector on the active option */
+.selector,
+.selector:hover {
+  background-color: var(--color-selected-bg);
+  color: var(--color-selected-text);
+  font-weight: 600;
+}
+
+.dyn-input-con {
+  display: grid;
+  gap: 16px;
+}
+
+.dyn-input {
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- Submit ---------- */
+.ST-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 20px;
+  margin-top: 4px;
+  color: var(--color-on-brand);
+  background-color: var(--color-brand-primary);
+  border-radius: var(--btn-border-radius);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease,
+    box-shadow 0.15s ease;
+}
+
+.ST-btn:hover {
+  background-color: var(--color-brand-hover);
+  box-shadow: var(--shadow-action);
+}
+
+.ST-btn:active {
+  background-color: var(--color-brand-active);
+  transform: scale(0.99);
+}
+
+/* disabled look comes from general.css (button:disabled) */
+
+.ST-btn:focus-visible,
+.days:focus-visible,
+.option:focus-visible,
+.type-container:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Inline validation (created by add.js) ---------- */
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-error-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* invalid fields get a thicker error-coloured border plus the message,
+   so the state never relies on colour alone */
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"],
+.dyn-input input[aria-invalid="true"] {
+  border-color: var(--color-error-text);
+  box-shadow: inset 0 0 0 1px var(--color-error-text);
+}
+
+.char-count {
+  align-self: flex-end;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+/* ---------- Visibility helpers ---------- */
+.is-hiding {
+  display: none;
+}
+
+.is-visible {
+  display: flex;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  main {
+    gap: 22px;
+    border-radius: var(--btn-border-radius);
+  }
+
+  .dynamic-selector {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+
+  .type-container:hover {
+    transform: none;
+  }
+}

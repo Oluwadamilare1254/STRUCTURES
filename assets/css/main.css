@@ -1,0 +1,109 @@
+main {
+    padding: clamp(2rem,3.5vw,3rem) 0;
+    display: grid;
+}
+
+.hr-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0 clamp(2rem,5vw,3.5rem);
+}
+
+.hero__eyebrow {
+    width: fit-content;
+    font-size: clamp(0.7rem,0.9vw,1.1rem);
+    font-weight: 500;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    color: var(--color-selected-text);
+    background-color: var(--color-selected-bg);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+}
+.CTA-txt {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.CTA-txt h1 {
+    font-size: clamp(2.6rem, 3.5vw, 4rem);
+    color: var(--color-text-primary);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+
+.CTA-txt p {
+    font-size: clamp(1.2rem, 1.5vw, 1.8rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--color-text-secondary);
+    /* text-align:center; */
+}
+
+.A-btn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.ct-btn {
+    background-color: var(--color-brand-primary);
+    color: var(--color-on-brand);
+    font-size: clamp(1rem,1.4vw,1.6rem);
+    padding: 8px 16px;
+}
+
+.ct-btn:hover {
+    background-color: var(--color-brand-hover);
+}
+
+.ct-btn:active {
+    background-color: var(--color-brand-active);
+}
+
+.vt-btn {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-control);
+    color: var(--color-text-primary);
+    padding: 8px 16px;
+}
+
+.vt-btn:hover {
+    background-color: var(--color-hover);
+}
+
+.vt-btn:active {
+    background-color: var(--color-selected-bg);
+}
+
+
+
+.features {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0 16px;
+}
+
+.FS {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: var(--btn-border-radius);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    gap: 4px;
+    color: var(--color-text-primary);
+    font-size: clamp(0.85rem,1.05vw,1.25rem);
+    font-weight: 400;
+}
+
+.FS svg {
+    color: var(--color-brand-primary);
+}
