@@ -34,6 +34,7 @@ function formatDate(d) {
   });
 }
 
+
 // small helper: textContent only, so user text can never inject HTML
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -159,7 +160,6 @@ list.addEventListener('click', (e) => {
 // but how does add.html knows i want to currently edit and save a previously created task.
 function editTask(id) {
   window.location.href = `add.html?id=${id}`;
-
 }
 
 
@@ -178,3 +178,4 @@ filterButtons.forEach((btn) => {
 });
 
 render();
+
