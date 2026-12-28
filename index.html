@@ -4,7 +4,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Home Page</title>
+  <title>Task Scheduler: turn your plans into action</title>
+  <meta name="description" content="An early version of a task reminder app. Plan tasks, get reminded in your browser, and tell us what makes following through hard." />
   <!-- applies the saved or system theme before first paint (no light flash) -->
   <script>
     (function () {
@@ -22,176 +23,178 @@
 </head>
 
 <body>
-  <!--
-  Replace the whole <header>...</header> on each page with this.
-  Keep <div class="backdrop" id="backdrop"></div> where it already is.
-  On each page, move  class="... selected" aria-current="page"
-  to that page's own link (shown here for Add Task).
--->
-<header>
-  <!-- brand -->
-  <a href="index.html" class="brdlogo-name" aria-label="Task Scheduler home">
-    <span class="logo">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344" />
-        <path d="m9 11 3 3L22 4" />
-      </svg>
-    </span>
-    <span class="logo-txt">Task Scheduler</span>
-  </a>
+  <header>
+    <!-- brand -->
+    <a href="index.html" class="brdlogo-name" aria-label="Task Scheduler home">
+      <span class="logo">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344" />
+          <path d="m9 11 3 3L22 4" />
+        </svg>
+      </span>
+      <span class="logo-txt">Task Scheduler</span>
+    </a>
 
-  <!-- navigation: drawer below 1024px, inline in the header above -->
-  <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-    <ul>
-      <li>
-        <a href="index.html" class="link-btn nav-link selected" aria-current="page">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-          </svg>
-          Home
-        </a>
-      </li>
-      <li>
-        <a href="add.html" class="link-btn nav-link">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 4.5v15m7.5-7.5h-15" />
-          </svg>
-          Add Task
-        </a>
-      </li>
-      <li>
-        <a href="view.html" class="link-btn nav-link">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
-            <path d="M2 6h4" />
-            <path d="M2 10h4" />
-            <path d="M2 14h4" />
-            <path d="M2 18h4" />
-            <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
-          </svg>
-          View Task
-        </a>
-      </li>
-      
-  </nav>
+    <!-- navigation: drawer below 1024px, inline in the header above -->
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <ul>
+        <li>
+          <a href="index.html" class="link-btn nav-link selected" aria-current="page">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+            </svg>
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="add.html" class="link-btn nav-link">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            Add Task
+          </a>
+        </li>
+        <li>
+          <a href="view.html" class="link-btn nav-link">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+              <path d="M2 6h4" />
+              <path d="M2 10h4" />
+              <path d="M2 14h4" />
+              <path d="M2 18h4" />
+              <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+            </svg>
+            View Task
+          </a>
+        </li>
+      </ul>
+    </nav>
 
     <!-- right side of the header -->
-  <div class="header-actions">
-   <!-- theme toggle: same names and ids your JS already uses -->
-    <div class="mode-container" role="group" aria-label="Theme mode">
-      <button type="button" aria-label="Switch to dark mode" name="theme-btn" data-name="dark" id="dark-mode">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M18 5h4" />
-          <path d="M20 3v4" />
-          <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
-        </svg>
-      </button>
-      <button type="button" aria-label="Switch to light mode" name="theme-btn" data-name="light" id="light-mode">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2" />
-          <path d="M12 20v2" />
-          <path d="m4.93 4.93 1.41 1.41" />
-          <path d="m17.66 17.66 1.41 1.41" />
-          <path d="M2 12h2" />
-          <path d="M20 12h2" />
-          <path d="m6.34 17.66-1.41 1.41" />
-          <path d="m19.07 4.93-1.41 1.41" />
-        </svg>
+    <div class="header-actions">
+      <!-- theme toggle: same names and ids general.js already uses -->
+      <div class="mode-container" role="group" aria-label="Theme mode">
+        <button type="button" aria-label="Switch to dark mode" name="theme-btn" data-name="dark" id="dark-mode">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 5h4" />
+            <path d="M20 3v4" />
+            <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+          </svg>
+        </button>
+        <button type="button" aria-label="Switch to light mode" name="theme-btn" data-name="light" id="light-mode">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- menu button (below 1024px) -->
+      <button type="button" class="hamburger-btn" id="hamburger-icon"
+        aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
       </button>
     </div>
 
-    <!-- menu button (below 1024px) -->
-    <button type="button" class="hamburger-btn" id="hamburger-icon"
-      aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-    </button>
-  </div>
-</header>
+  </header>
 
   <main>
-    <!-- hero section icon  -->
-    <section class="hr-section">
-      <span class="hero__eyebrow">Built for Visionaries</span>
-      <!-- Call-to-action text  -->
-      <hgroup class="CTA-txt">
-        <h1 aria-label="structure your schedule,multiply your Productivity">Structure your schedule, increase productivity</h1>
-        <p>
-          Create one-time reminders or set recurring schedules for any day of
-          the week. Simple, fast, and always at a glance
+    <div class="home">
+
+      <!-- hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <span class="hero__eyebrow">Early version</span>
+        <h1 id="hero-title">Turn your plans into action</h1>
+        <p class="hero__lead">
+          Give every task a time, get reminded when it is due, and help us
+          learn what makes following through so hard.
         </p>
-      </hgroup>
-      <!-- Call-to-action button  -->
-      <div class="A-btn">
-        <a href="add.html" class="link-btn ct-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="lucide lucide-plus-icon lucide-plus" aria-hidden="true">
-            <path d="M5 12h14" />
-            <path d="M12 5v14" />
-          </svg>
-          Create Task
-        </a>
-        <a href="view.html" class="link-btn vt-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            class="lucide lucide-notebook-pen-icon lucide-notebook-pen" aria-hidden="true">
-            <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
-            <path d="M2 6h4" />
-            <path d="M2 10h4" />
-            <path d="M2 14h4" />
-            <path d="M2 18h4" />
-            <path
-              d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
-          </svg>
-          View Task
-        </a>
-      </div>
-    </section>
-    <!-- features icon  -->
-    <div class="features">
-      <div class="first FS">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-          class="lucide lucide-pin-icon lucide-pin" aria-hidden="true">
-          <path d="M12 17v5" />
-          <path
-            d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
-        </svg>
-        <span>One-time scheduling</span>
-      </div>
-      <div class="second FS">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-          class="lucide lucide-repeat2-icon lucide-repeat-2" aria-hidden="true">
-          <path d="m2 9 3-3 3 3" />
-          <path d="M13 18H7a2 2 0 0 1-2-2V6" />
-          <path d="m22 15-3 3-3-3" />
-          <path d="M11 6h6a2 2 0 0 1 2 2v10" />
-        </svg>
-        <span>Daily recurrence</span>
-      </div>
-      <div class="third FS">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-          class="lucide lucide-calendar-days-icon lucide-calendar-days" aria-hidden="true">
-          <path d="M8 2v4" />
-          <path d="M16 2v4" />
-          <rect width="18" height="18" x="3" y="4" rx="2" />
-          <path d="M3 10h18" />
-          <path d="M8 14h.01" />
-          <path d="M12 14h.01" />
-          <path d="M16 14h.01" />
-          <path d="M8 18h.01" />
-          <path d="M12 18h.01" />
-          <path d="M16 18h.01" />
-        </svg>
-        <span>Pick Specific days</span>
-      </div>
+        <div class="hero__actions">
+          <a href="add.html" class="link-btn ct-btn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M12 5v14" />
+            </svg>
+            Create Task
+          </a>
+          <a href="view.html" class="link-btn vt-btn">View Tasks</a>
+        </div>
+      </section>
+
+      <!-- how to use -->
+      <section class="panel" aria-labelledby="how-title">
+        <h2 id="how-title">How to use it</h2>
+        <ol class="steps">
+          <li>
+            <h3>Add a task</h3>
+            <p>Name it, then choose one time, every day, or specific days, and set the time.</p>
+          </li>
+          <li>
+            <h3>Turn on reminders</h3>
+            <p>When your browser asks to show notifications, choose Allow.</p>
+          </li>
+          <li>
+            <h3>Keep this page open</h3>
+            <p>Leave it open in a browser tab. It checks your tasks every minute.</p>
+          </li>
+          <li>
+            <h3>Get reminded</h3>
+            <p>A notification appears at the time you set. You can edit or delete tasks any time.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- limitations -->
+      <section class="panel panel--notice" aria-labelledby="limits-title">
+        <h2 id="limits-title">Good to know</h2>
+        <p>This is an early version of Task Scheduler. Here are a few things to understand before using it:</p>
+        <ul class="notes">
+          <li><strong>Keep the website open:</strong>  Reminders only work while the website is running in an open browser. Closing the browser can stop reminders.</li>
+          <li><strong>It works best on a laptop or desktop.</strong> Notification support varies across devices and browsers. Reliable background reminders on mobile are not guaranteed.</li>
+          <li><strong>Your device settings still apply.</strong> Silent mode and Do Not Disturb can hide ntifications, and the sound can't be chosen.</li>
+          <li><strong>Tasks are saved in this browser only.</strong> They do not sync to other devices, and clearing your browser data removes them.</li>
+        </ul>
+      </section>
+
+      <!-- why -->
+      <section class="panel" aria-labelledby="why-title">
+        <h2 id="why-title">Why we are building this</h2>
+        <p>
+          Putting a time on a task gives it structure. But structure alone
+          does not get things done. Many people plan well and still struggle
+          to start, to keep going, or to finish.
+        </p>
+        <p>
+          We want to understand what actually helps people carry out their
+          tasks and reach their goals. Your experience can help us discover what kind of support people actually need to start, continue and complete their tasks.
+        </p>
+      </section>
+
+      <!-- feedback -->
+      <section class="panel panel--feedback" id="feedback" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">Help shape what comes next</h2>
+        <p>Your answers decide what gets built. It takes two minutes, and you can be honest.</p>
+        <ul class="prompts">
+          <li>What makes it hard for you to start a task?</li>
+          <li>What usually makes you miss a reminder or skip a plan?</li>
+          <li>What would help you finish what you set out to do?</li>
+        </ul>
+        <!-- TODO: replace the link below with your own feedback form address -->
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeefFgdyW_gZNu-xADcryorm7ESpto14yG7yQiykVGMhDdjOg/viewform?usp=publish-editor" class="link-btn ct-btn" target="_blank" rel="noopener noreferrer">Share your thoughts</a>
+      </section>
+
     </div>
   </main>
   <div class="backdrop" id="backdrop"></div>
 </body>
+
 </html>

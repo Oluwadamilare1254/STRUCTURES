@@ -59,8 +59,8 @@ main {
 .notification-btn{
 }
 .reminder-btn .notification-btn{
-  background: var(--color-achievement);
-  color: var(--color-text-primary);
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
   border-radius: 8px;
   font-size: 0.95rem;
   font-weight: 600;
